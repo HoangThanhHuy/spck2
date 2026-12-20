@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<link rel="stylesheet" href="./css/style.css">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang Chủ Dự Án Của Em</title>
+  <!-- ================================================================= -->
+  <!-- [PHẦN 2]: Kiểm tra đăng nhập -->
+  <!-- Đặt ngay trong thẻ <head> để chặn người chưa đăng nhập ngay lập tức -->
+  <!-- ================================================================= -->
+  <script>
+    const userDaDangNhap = localStorage.getItem('nguoiDungHienTai');
+    if (!userDaDangNhap) {
+      // Nếu chưa có tên trong bộ nhớ -> Đuổi về trang login.html ngay lập tức
+      window.location.href = '/login.html';
+    }
+  </script>
+
+  <style>
+    .thanh-tai-khoan {
+      background: #1e293b;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nut-dang-xuat {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh hiển thị tên người đăng nhập và nút Đăng xuất -->
+  <div class="thanh-tai-khoan">
+    <span>Xin chào, <b id="ten-hien-thi">...</b>!</span>
+    <button class="nut-dang-xuat" onclick="dangXuat()">Đăng xuất</button>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- [PHẦN DỰ ÁN CŨ CỦA HỌC VIÊN]: Dán toàn bộ code HTML dự án cũ vào đây -->
+  <!-- ================================================================= -->
+  <div style="padding: 20px;">
+    <h1>Chào mừng đến với Website của em!</h1>
+    <p>Chỉ những ai đã đăng ký và đăng nhập thành công mới nhìn thấy nội dung này.</p>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- [PHẦN 2]: Hiện tên & Hàm Đăng xuất     -->
+  <!-- ================================================================= -->
+  <script>
+    // Hiển thị tên người dùng lên thanh menu
+    document.getElementById('ten-hien-thi').innerText = localStorage.getItem('nguoiDungHienTai');
+
+    // Hàm xử lý khi bấm nút Đăng xuất
+    function dangXuat() {
+      localStorage.removeItem('nguoiDungHienTai'); // Xóa phiên đăng nhập
+      window.location.href = '/login.html';        // Quay về trang đăng nhập
+    }
+  </script>
+
+</body>
+</html>
